@@ -1,0 +1,6 @@
+{
+  "name": "MaVionix — AI Solutions & Website Development",
+  "description": "Official website and AI assistant interface for MaVionix, specializing exclusively in AI Solutions and Website Development.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

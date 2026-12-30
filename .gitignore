@@ -1,0 +1,29 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+data/.auth-secret
+
+# Local database, uploads, user records & logs (never commit PII)
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/users.json
+data/career-applications/
+data/submissions/
+career-submissions.csv
+quick_queries.csv
+submissions.csv
+debug.log
+*.log
+
+# Temp files & loose PDFs (keep official academy study guides)
+temp_*.js
+temp_*.pdf
+test_*.pdf
+*.pdf
+!public/course-guides/*.pdf

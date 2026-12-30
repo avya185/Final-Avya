@@ -1,0 +1,1072 @@
+/* =====================================================================
+   MaVionix Global 3D Experience Layer
+   1. Ensures the live Three.js WebGL 3D background shines through EVERY
+      page, hero, section band, and footer in BOTH Light & Dark themes.
+   2. Gives ALL cards across EVERY page always-on 3D elevation, specular
+      rim lighting, bottom extrusion bevel, dynamic mouse-tracking 3D tilt,
+      and moving glare sheen — zero layout shift, GPU-composited.
+   ===================================================================== */
+
+:root {
+  --tilt-perspective: 1100px;
+  --glare-color-light: rgba(255, 255, 255, 0.58);
+  --glare-color-dark: rgba(216, 180, 254, 0.2);
+
+  /* Light mode 3D surface tokens — crisp high-alpha glass without 40x per-frame blur readbacks */
+  --card-bg-light: rgba(255, 255, 255, 0.92);
+  --card-border-light: rgba(124, 58, 237, 0.18);
+  --card-shadow-light:
+    0 14px 28px -12px rgba(46, 16, 101, 0.16),
+    0 4px 10px -6px rgba(109, 40, 217, 0.12),
+    0 3px 0 rgba(124, 58, 237, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --card-shadow-hover-light:
+    0 24px 44px -14px rgba(46, 16, 101, 0.24),
+    0 10px 20px -10px rgba(109, 40, 217, 0.18),
+    0 5px 0 rgba(124, 58, 237, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+
+  /* Dark mode 3D surface tokens — deep obsidian glass for crisp text legibility */
+  --card-bg-dark: rgba(6, 9, 20, 0.92);
+  --card-border-dark: rgba(168, 85, 247, 0.34);
+  --card-shadow-dark:
+    0 18px 40px -12px rgba(0, 0, 0, 0.82),
+    0 0 22px -12px rgba(139, 92, 246, 0.26),
+    0 3px 0 rgba(109, 40, 217, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --card-shadow-hover-dark:
+    0 28px 56px -14px rgba(0, 0, 0, 0.88),
+    0 0 36px -8px rgba(200, 120, 248, 0.38),
+    0 6px 0 rgba(200, 120, 248, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* =====================================================================
+   1. UNIVERSAL 3D BACKGROUND VISIBILITY (EVERY PAGE, BOTH THEMES)
+   Overrides opaque page/section wrapper rules from index.css so the
+   Three.js WebGL AI/Tech canvas visibly glows behind EVERY page!
+   ===================================================================== */
+
+body {
+  background-color: #f7f5fb;
+  background-image: none;
+}
+
+html.dark body {
+  background-color: #100820 !important;
+  background-image: none !important;
+}
+
+html:not(.dark) body #root,
+html:not(.dark) body .min-h-screen,
+html.dark body #root,
+html.dark body .min-h-screen {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  position: relative;
+}
+
+html:not(.dark) body #main-content,
+html.dark body #main-content {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.mvx-global-3d-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Dedicated simple, techy animated backdrop for Auth (#login / #signup)
+   and AI Academy Dashboard (#dashboard), distinct from the marketing 3D WebGL scene */
+html:not(.dark) .mvx-workspace-bg {
+  background-color: #f7f5fb !important;
+  background-image: none !important;
+  transition: none !important;
+}
+
+html.dark .mvx-workspace-bg,
+html.dark body #root .mvx-workspace-bg {
+  background-color: #100820 !important;
+  background-image: none !important;
+  transition: none !important;
+}
+
+.mvx-ws-grid {
+  position: absolute;
+  inset: -48px;
+  background-size: 44px 44px;
+  -webkit-mask-image: none;
+  mask-image: none;
+  animation: mvxWsGridDrift 22s linear infinite;
+  will-change: transform;
+}
+
+html:not(.dark) .mvx-ws-grid {
+  background-image: none;
+}
+
+html.dark .mvx-ws-grid {
+  background-image: none;
+}
+
+.mvx-ws-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mvx-ws-orb-a {
+  width: 44vw;
+  height: 44vw;
+  min-width: 320px;
+  min-height: 320px;
+  max-width: 620px;
+  max-height: 620px;
+  top: -12%;
+  left: -8%;
+  animation: mvxWsOrbFloatA 18s ease-in-out infinite alternate;
+}
+
+.mvx-ws-orb-b {
+  width: 40vw;
+  height: 40vw;
+  min-width: 280px;
+  min-height: 280px;
+  max-width: 560px;
+  max-height: 560px;
+  bottom: -14%;
+  right: -8%;
+  animation: mvxWsOrbFloatB 22s ease-in-out infinite alternate;
+}
+
+html:not(.dark) .mvx-ws-orb-a {
+  background-color: transparent;
+}
+
+html:not(.dark) .mvx-ws-orb-b {
+  background-color: transparent;
+}
+
+html.dark .mvx-ws-orb-a {
+  background-color: transparent;
+}
+
+html.dark .mvx-ws-orb-b {
+  background-color: transparent;
+}
+
+.mvx-ws-scanline {
+  position: absolute;
+  inset-inline: 0;
+  top: -18vh;
+  height: 18vh;
+  pointer-events: none;
+  animation: mvxWsScan 10s linear infinite;
+  will-change: transform;
+}
+
+html:not(.dark) .mvx-ws-scanline {
+  background-color: transparent;
+}
+
+html.dark .mvx-ws-scanline {
+  background-color: transparent;
+}
+
+@keyframes mvxWsGridDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(44px, 44px, 0); }
+}
+
+@keyframes mvxWsOrbFloatA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(8vw, 6vh, 0) scale(1.08); }
+}
+
+@keyframes mvxWsOrbFloatB {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-7vw, -7vh, 0) scale(1.1); }
+}
+
+@keyframes mvxWsScan {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translate3d(0, 136vh, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mvx-ws-grid,
+  .mvx-ws-orb,
+  .mvx-ws-scanline {
+    animation: none !important;
+  }
+}
+
+/* Clear top-level page wrappers on ALL pages (including legal <main> pages) */
+html:not(.dark) body #main-content > div > :where(div, section, main),
+html.dark body #main-content > div > :where(div, section, main) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Keep outer/nested full-width section bands lightly frosted (avoid double opacity stacking) */
+html:not(.dark) body #main-content :where(section, header, main, div.border-t[class*="bg-slate-"], div[id="open-positions"]) {
+  background-color: rgba(247, 244, 255, 0.05) !important;
+  background-image: none !important;
+}
+
+html.dark body #main-content :where(section, header, main, div.border-t[class*="bg-slate-"], div[id="open-positions"]) {
+  background-color: rgba(2, 4, 10, 0.18) !important;
+  background-image: none !important;
+}
+
+/* Soft readability halo on unboxed section prose sitting over live 3D nodes */
+html:not(.dark) body #main-content :where(p, li):not(.mvx-3d-card *) {
+  text-shadow: 0 0 14px rgba(248, 246, 255, 0.92), 0 1px 3px rgba(255, 255, 255, 0.85);
+}
+
+html.dark body #main-content :where(p, li):not(.mvx-3d-card *) {
+  text-shadow: 0 0 22px rgba(2, 3, 8, 0.98), 0 2px 6px rgba(0, 0, 0, 0.95);
+}
+
+/* Dark Mode high-contrast headline gradients & secondary text over deep obsidian bg */
+html.dark body #main-content .text-gradient-royal,
+html.dark body footer .text-gradient-royal {
+  background-image: none !important;
+}
+
+html.dark body #main-content .text-gradient-lead {
+  background-image: none !important;
+}
+
+html.dark body #main-content :where(p, li, span.text-slate-500, span.text-slate-400):not(.mvx-3d-card *) {
+  color: #e2e8f0;
+}
+
+html.dark body footer :where(p, li):not(.mvx-keep-color):not(.mvx-keep-color *) {
+  color: #cbd5e1;
+}
+
+html.dark body footer a:not(.mvx-keep-color):not([class*="bg-"]) {
+  color: #cbd5e1;
+}
+
+html.dark body footer a:not(.mvx-keep-color):not([class*="bg-"]):hover {
+  color: #67e8f9;
+}
+
+/* Auth page promo panel stays crisp light-on-dark-purple in BOTH Light & Dark modes */
+html:not(.dark) main .mvx-auth-promo h1,
+html:not(.dark) main .mvx-auth-promo h2,
+html:not(.dark) main .mvx-auth-promo h3,
+html:not(.dark) main .mvx-auth-promo strong,
+html:not(.dark) main .mvx-auth-promo .mvx-auth-brand {
+  color: #ffffff !important;
+}
+
+html:not(.dark) main .mvx-auth-promo :where(p, li) {
+  color: #e2e8f0 !important;
+}
+
+html:not(.dark) main .mvx-auth-input {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(124, 58, 237, 0.24) !important;
+}
+
+html:not(.dark) main .mvx-auth-input::placeholder {
+  color: #64748b !important;
+}
+
+html.dark main .mvx-auth-input {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.35) !important;
+}
+
+html.dark main .mvx-auth-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Crisp theme parity across Auth & AI Dashboard pills, buttons, Google button, and code blocks
+   (works both inside <main> and inside modals portaled to document.body) */
+html:not(.dark) .mvx-badge-white,
+html.dark .mvx-badge-white,
+html:not(.dark) .mvx-badge-white :where(span, svg),
+html.dark .mvx-badge-white :where(span, svg) {
+  color: #ffffff !important;
+}
+
+html:not(.dark) .mvx-code-block,
+html.dark .mvx-code-block {
+  background-color: #0b1020 !important;
+  color: #f1f5f9 !important;
+}
+
+html:not(.dark) .mvx-code-block pre,
+html.dark .mvx-code-block pre {
+  color: #f1f5f9 !important;
+}
+
+html:not(.dark) .mvx-code-block div,
+html.dark .mvx-code-block div {
+  color: #67e8f9 !important;
+}
+
+html:not(.dark) main .mvx-google-btn {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border-color: #cbd5e1 !important;
+}
+
+html:not(.dark) main .mvx-google-btn:hover {
+  background-color: #f8fafc !important;
+  border-color: #7c3aed !important;
+}
+
+html.dark main .mvx-google-btn {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.35) !important;
+}
+
+html.dark main .mvx-google-btn:hover {
+  background-color: #1e293b !important;
+  border-color: rgba(200, 120, 248, 0.55) !important;
+}
+
+/* Crisp password strength & retype match colors in both Light & Dark modes */
+html:not(.dark) main .mvx-pw-weak { color: #e11d48 !important; }
+html.dark main .mvx-pw-weak { color: #fb7185 !important; }
+html:not(.dark) main .mvx-pw-fair { color: #d97706 !important; }
+html.dark main .mvx-pw-fair { color: #fbbf24 !important; }
+html:not(.dark) main .mvx-pw-good { color: #0284c7 !important; }
+html.dark main .mvx-pw-good { color: #38bdf8 !important; }
+html:not(.dark) main .mvx-pw-strong { color: #059669 !important; }
+html.dark main .mvx-pw-strong { color: #34d399 !important; }
+
+/* Also ensure nested sections inside #portfolio and #home never inherit solid fills */
+html:not(.dark) body #main-content #about-work-heading,
+html:not(.dark) body #main-content section[aria-labelledby="about-work-heading"],
+html:not(.dark) body #main-content section[aria-labelledby="home-services-heading"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html.dark body #main-content section[aria-labelledby="about-work-heading"],
+html.dark body #main-content section[aria-labelledby="home-services-heading"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Clear opaque white/dark overlays on PageHero and Homepage Hero so 3D shines through cleanly */
+html:not(.dark) body #main-content section[aria-label="Page hero"],
+html:not(.dark) body #main-content section[aria-label="Welcome banner"] {
+  background-color: transparent !important;
+}
+
+html.dark body #main-content section[aria-label="Page hero"],
+html.dark body #main-content section[aria-label="Welcome banner"] {
+  background-color: transparent !important;
+}
+
+/* Keep rich royal-purple marquee ticker ribbon vibrant */
+#main-content section[aria-label="Industries we specialize in"] {
+  background-color: rgba(46, 16, 101, 0.92) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Preserve full readability on Blog article hero cover images */
+#main-content section[aria-label^="Blog article:"] header {
+  background-color: transparent !important;
+}
+
+/* Translucent frosted 3D footer so WebGL background peeks through at page bottom */
+html:not(.dark) body footer {
+  position: relative;
+  z-index: 2;
+  background-image: none !important;
+  background-color: rgba(243, 236, 255, 0.84) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 -20px 55px -24px rgba(46, 16, 101, 0.14);
+}
+
+html.dark body footer {
+  position: relative;
+  z-index: 2;
+  background-image: none !important;
+  background-color: rgba(3, 5, 12, 0.9) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(168, 85, 247, 0.22) !important;
+  box-shadow: 0 -20px 60px -20px rgba(0, 0, 0, 0.84);
+}
+
+/* =====================================================================
+   2. UNIVERSAL ALWAYS-ON 3D CARDS & DYNAMIC TILT / GLARE
+   Stamped automatically onto EVERY card on EVERY page by tilt3d.ts
+   ===================================================================== */
+
+.mvx-3d-card {
+  position: relative;
+  transform: perspective(var(--tilt-perspective)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+
+/* Strip redundant per-card blur/will-change layers over the live WebGL canvas */
+#main-content .mvx-3d-card:not(.mvx-hero-3d-card) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Always-on crisp 3D extrusion & glass elevation in Light Mode */
+html:not(.dark) .mvx-3d-card:not(.mvx-keep-gradient) {
+  background-image: none !important;
+  background-color: var(--card-bg-light) !important;
+  border-color: var(--card-border-light) !important;
+  box-shadow: var(--card-shadow-light) !important;
+}
+
+/* Always-on crisp 3D extrusion & obsidian glass elevation in Dark Mode */
+html.dark .mvx-3d-card:not(.mvx-keep-gradient) {
+  background-image: none !important;
+  background-color: var(--card-bg-dark) !important;
+  border-color: var(--card-border-dark) !important;
+  box-shadow: var(--card-shadow-dark) !important;
+}
+
+/* Active pointer-tracking 3D tilt & boosted shadow — promote compositor layer only while hovering */
+.mvx-3d-card.is-tilting,
+.mvx-tilt-card.is-tilting {
+  will-change: transform;
+  transition: transform 65ms ease-out, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+html:not(.dark) .mvx-3d-card.is-tilting,
+html:not(.dark) .mvx-3d-card:hover {
+  box-shadow: var(--card-shadow-hover-light) !important;
+  border-color: rgba(124, 58, 237, 0.38) !important;
+}
+
+html.dark .mvx-3d-card.is-tilting,
+html.dark .mvx-3d-card:hover {
+  box-shadow: var(--card-shadow-hover-dark) !important;
+  border-color: rgba(200, 120, 248, 0.65) !important;
+}
+
+/* Keep dark-gradient cards (like ROI Calculator output) vibrant while still 3D */
+.mvx-keep-gradient {
+  transform-style: preserve-3d;
+  box-shadow:
+    0 26px 56px -14px rgba(46, 16, 101, 0.48),
+    0 5px 0 rgba(76, 29, 149, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Moving frosted specular glare overlay on tilted 3D cards (no heavy mix-blend-mode) */
+.mvx-3d-card::before,
+.mvx-tilt-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 4;
+  transition: opacity 220ms ease;
+  background-color: transparent;
+}
+
+html.dark .mvx-3d-card::before,
+html.dark .mvx-tilt-card::before {
+  background-color: transparent;
+}
+
+.mvx-3d-card.is-tilting::before,
+.mvx-tilt-card.is-tilting::before {
+  opacity: 1;
+}
+
+/* Subtle z-elevation for icons & titles inside 3D cards */
+.mvx-3d-card > h3,
+.mvx-3d-card > h2,
+.mvx-3d-card .w-12.h-12,
+.mvx-3d-card .w-11.h-11,
+.mvx-3d-card .w-10.h-10 {
+  transform: translateZ(16px);
+}
+
+/* Preserve crisp translucent look on hero & blueprint centerpiece cards */
+.mvx-hero-3d-card {
+  position: relative;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* Solid opaque MaVionix logo-themed Navbar (zero blur/bleed-through) */
+#main-nav {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 8px 20px -16px rgba(16, 8, 32, 0.22);
+}
+
+html.dark #main-nav {
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(200, 120, 248, 0.16);
+}
+
+/* Tactile 3D depth on primary CTA buttons */
+button.bg-slate-900,
+button.bg-slate-950,
+a.bg-slate-900,
+a.bg-slate-950 {
+  box-shadow:
+    0 10px 24px -8px rgba(109, 40, 217, 0.55),
+    0 3px 0 rgba(46, 16, 101, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+button.bg-slate-900:hover,
+button.bg-slate-950:hover,
+a.bg-slate-900:hover,
+a.bg-slate-950:hover {
+  transform: translateY(-2px) translateZ(6px) !important;
+  box-shadow:
+    0 16px 32px -10px rgba(109, 40, 217, 0.68),
+    0 5px 0 rgba(46, 16, 101, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
+}
+
+button.bg-slate-900:active,
+button.bg-slate-950:active,
+a.bg-slate-900:active,
+a.bg-slate-950:active {
+  transform: translateY(1px) scale(0.985) !important;
+}
+
+/* 3D Headline Depth */
+html:not(.dark) main h1 {
+  text-shadow: 0 2px 0 rgba(109, 40, 217, 0.1), 0 12px 28px rgba(46, 16, 101, 0.1);
+}
+
+html.dark main h1 {
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45), 0 14px 36px rgba(168, 85, 247, 0.28);
+}
+
+/* Interactive 3D Hero Core showcase container */
+.mvx-3d-hero-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(270px, 34vw, 410px);
+  border-radius: 1.5rem;
+  perspective: 1200px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.mvx-3d-hero-stage:active {
+  cursor: grabbing;
+}
+
+.mvx-3d-ambient-pill {
+  animation: mvx-float-3d 5.5s ease-in-out infinite;
+  box-shadow:
+    0 10px 26px -10px rgba(109, 40, 217, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+@keyframes mvx-float-3d {
+  0%, 100% {
+    transform: translate3d(0, 0, 12px);
+  }
+  50% {
+    transform: translate3d(0, -5px, 24px);
+  }
+}
+
+/* 3D Floating AI Assistant Button */
+#mavionix-ai-assistant .ai-widget-fab {
+  box-shadow:
+    0 16px 34px -8px rgba(109, 40, 217, 0.55),
+    0 0 24px rgba(168, 85, 247, 0.35),
+    inset 0 1px 2px rgba(255, 255, 255, 0.5) !important;
+  animation: mvx-float-3d 4.2s ease-in-out infinite;
+}
+
+/* Crisp custom range sliders for ROI Calculator */
+input[type="range"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  height: 6px;
+}
+
+input[type="range"]:focus {
+  box-shadow: none !important;
+}
+
+/* Also treat legal page icon-cards as full frosted 3D surfaces */
+html:not(.dark) .mvx-3d-card.flex.gap-4.sm\:gap-6 {
+  padding: 1.25rem 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid var(--card-border-light);
+}
+
+html.dark .mvx-3d-card.flex.gap-4.sm\:gap-6 {
+  padding: 1.25rem 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid var(--card-border-dark);
+}
+
+/* Respect reduced motion & coarse-pointer touch devices while keeping static 3D depth */
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .mvx-3d-card,
+  .mvx-tilt-card {
+    transform: none !important;
+  }
+  .mvx-3d-card::before,
+  .mvx-tilt-card::before {
+    display: none !important;
+  }
+  .mvx-3d-ambient-pill,
+  #mavionix-ai-assistant .ai-widget-fab {
+    animation: none !important;
+  }
+}
+
+/* =====================================================================
+   3. UI/UX POLISH SYSTEM: FOCUS RINGS, DATE PICKERS, SCROLLBARS,
+      UNIFIED CARD CORNERS, MICRO-TEXT FLOOR & MOBILE FAB CLEARANCE
+   ===================================================================== */
+
+/* Dark Mode native date-picker calendar icon & disabled field legibility */
+html.dark input[type="date"] {
+  color-scheme: dark;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 16px 16px !important;
+  padding-right: 2.5rem !important;
+}
+
+html.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0 !important;
+  width: 24px !important;
+  height: 24px !important;
+  cursor: pointer;
+}
+
+/* Keep ROI Calculator inner metric tiles & CTA crisp in BOTH themes */
+html:not(.dark) .mvx-roi-stat,
+html:not(.dark) .mvx-3d-card.mvx-roi-stat,
+html.dark .mvx-roi-stat,
+html.dark .mvx-3d-card.mvx-roi-stat {
+  background: rgba(255, 255, 255, 0.12) !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(8px);
+}
+
+.mvx-roi-cta,
+.mvx-roi-cta * {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #160430 !important;
+  -webkit-text-fill-color: #160430 !important;
+}
+
+.mvx-roi-cta span,
+.mvx-roi-cta svg {
+  background: transparent !important;
+}
+
+html.dark :where(select, input):disabled {
+  opacity: 0.72 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark :where(input, select, textarea)::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Crisp unified keyboard focus-visible rings (covers all focus:outline-none controls) */
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #7c3aed !important;
+  outline-offset: 2px !important;
+}
+
+html.dark :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #22d3ee !important;
+  outline-offset: 2px !important;
+}
+
+/* Soften mismatched sharp rounded-sm card edges into unified modern 16px corners */
+.mvx-3d-card.rounded-sm {
+  border-radius: 1rem !important;
+}
+
+/* Slim custom inset scrollbar for modals (no thick native bar clipping rounded borders) */
+.mvx-modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.55) transparent;
+}
+
+.mvx-modal-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.mvx-modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 12px 0;
+}
+
+.mvx-modal-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(139, 92, 246, 0.52);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.mvx-modal-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(168, 85, 247, 0.8);
+}
+
+/* Utility class used by FAQ horizontal filter chips */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Lift ultra-tiny sub-11px micro-text to a comfortable readable floor */
+#main-content :where(.text-\[8px\], .text-\[9px\]) {
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+@media (min-width: 640px) {
+  #main-content :where(.text-\[8px\], .text-\[9px\], .text-\[10px\]) {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+}
+
+/* Prevent floating AI Assistant FAB from overlapping scrolled mobile content */
+@media (max-width: 639px) {
+  #main-content {
+    padding-bottom: 4.5rem;
+  }
+}
+
+/* Even vertical rhythm across Home sections */
+#main-content section[aria-labelledby="home-services-heading"] {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+/* =====================================================================
+   4. ALL-DEVICE COMPATIBILITY, SAFE-AREA INSETS, TOUCH & SHIMMER POLISH
+   ===================================================================== */
+
+/* Slightly smaller, tighter proportional scale for mobile (<640px),
+   tablet (640px-1023px), laptop (1024px-1600px), and large desktop (1601px+). */
+@media (max-width: 639px) {
+  html {
+    font-size: 14px;
+  }
+  #main-content .mvx-3d-card {
+    box-shadow:
+      0 10px 22px -12px rgba(46, 16, 101, 0.16),
+      0 2px 0 rgba(124, 58, 237, 0.1);
+  }
+  html.dark #main-content .mvx-3d-card {
+    box-shadow:
+      0 12px 26px -12px rgba(0, 0, 0, 0.8),
+      0 2px 0 rgba(109, 40, 217, 0.28);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1600px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1601px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+#main-nav {
+  padding-top: calc(0.5rem + env(safe-area-inset-top));
+  padding-bottom: 0.5rem;
+}
+
+footer {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Smooth momentum scrolling for horizontally scrollable tables & carousels */
+.overflow-x-auto,
+.mvx-modal-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent iOS Safari automatic zoom when tapping form controls (<16px font triggers zoom) */
+@media (max-width: 767px) {
+  #main-content :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea),
+  #mavionix-ai-assistant input,
+  #mavionix-ai-assistant textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Soft wrap safety on ultra-narrow 320px phones (Galaxy Fold / iPhone SE) */
+@media (max-width: 360px) {
+  #main-content h1 {
+    font-size: clamp(1.65rem, 8.2vw, 2.25rem) !important;
+    overflow-wrap: break-word;
+  }
+  #main-content h2 {
+    overflow-wrap: break-word;
+  }
+}
+
+/* Subtle loading shimmer utility for async panels & lazy media */
+@keyframes mvx-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.mvx-shimmer {
+  background-color: transparent;
+  background-size: 200% 100%;
+  animation: mvx-shimmer 1.4s ease-in-out infinite;
+}
+
+.mvx-img-loading {
+  opacity: 0.35;
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mvx-img-loaded {
+  opacity: 1;
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+  .mvx-shimmer {
+    animation: none !important;
+  }
+  .mvx-img-loading,
+  .mvx-img-loaded {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+
+/* Global typography: IBM Plex Sans primary, IBM Plex Mono for code, Lora utility for display headings */
+html,
+body,
+#root,
+button,
+input,
+select,
+textarea,
+option,
+optgroup {
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+
+.mvx-display-serif {
+  font-family: "Lora", Georgia, "Times New Roman", serif !important;
+}
+
+/* PW-inspired Course Workspace notice bar & crisp monogram tiles */
+html:not(.dark) #main-content .mvx-pw-notice,
+html:not(.dark) #main-content .mvx-pw-notice p,
+html:not(.dark) #main-content .mvx-pw-notice span,
+html:not(.dark) #main-content .mvx-pw-notice button,
+html.dark #main-content .mvx-pw-notice,
+html.dark #main-content .mvx-pw-notice p,
+html.dark #main-content .mvx-pw-notice span,
+html.dark #main-content .mvx-pw-notice button {
+  color: #f8fafc !important;
+}
+
+html:not(.dark) .mvx-pw-monogram {
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+html.dark .mvx-pw-monogram {
+  background-color: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+}
+
+html:not(.dark) .mvx-pw-monogram-done {
+  background-color: #ecfdf5;
+  color: #059669;
+}
+
+html.dark .mvx-pw-monogram-done {
+  background-color: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+
+html:not(.dark) .mvx-pw-monogram-amber {
+  background-color: #fffbeb;
+  color: #b45309;
+}
+
+html.dark .mvx-pw-monogram-amber {
+  background-color: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+}
+
+/* Flat, crisp cards inside Dashboard only (keeps all website 3D cards unchanged) */
+.mvx-dashboard-flat :where(.mvx-3d-card, .mvx-tilt-card, .mvx-hero-3d-card) {
+  transform: none !important;
+  transform-style: flat !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+  transition: border-color 180ms ease, background-color 180ms ease !important;
+}
+
+.mvx-dashboard-flat :where(.mvx-3d-card, .mvx-tilt-card)::before {
+  display: none !important;
+}
+
+.mvx-dashboard-flat :where(.mvx-3d-card, .mvx-tilt-card) > :where(h2, h3, .w-12.h-12, .w-11.h-11, .w-10.h-10) {
+  transform: none !important;
+}
+
+.mvx-dashboard-flat :where(button.bg-slate-900, button.bg-slate-950, a.bg-slate-900, a.bg-slate-950) {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+  transform: none !important;
+}
+
+.mvx-dashboard-flat :where(button.bg-slate-900, button.bg-slate-950, a.bg-slate-900, a.bg-slate-950):hover {
+  transform: none !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12) !important;
+}
+
+.mvx-dashboard-flat h1 {
+  text-shadow: none !important;
+}
+
+/* Enhanced crisp readability on PageHero and unboxed Achievements editorial copy */
+html:not(.dark) #main-content .mvx-page-hero p:not(.text-purple-700):not(.text-purple-300),
+html:not(.dark) #main-content .mvx-achievements-page p:not(.mvx-3d-card *):not(.text-purple-700):not(.text-purple-300),
+html:not(.dark) #main-content .mvx-achievements-page li:not(.mvx-3d-card *) {
+  color: #3f3854 !important;
+}
+
+html.dark #main-content .mvx-page-hero p:not(.text-purple-700):not(.text-purple-300),
+html.dark #main-content .mvx-achievements-page p:not(.mvx-3d-card *):not(.text-purple-700):not(.text-purple-300),
+html.dark #main-content .mvx-achievements-page li:not(.mvx-3d-card *) {
+  color: #cbd5e1 !important;
+}
+
+/* PW-inspired Description hero banner (high-contrast in Light & Dark) */
+.mvx-pw-hero-banner {
+  background-color: #582090;
+}
+
+html.dark .mvx-pw-hero-banner {
+  background-color: #401070;
+}
+
+html:not(.dark) #main-content .mvx-pw-hero-banner h2,
+html:not(.dark) #main-content .mvx-pw-hero-banner p,
+html.dark #main-content .mvx-pw-hero-banner h2,
+html.dark #main-content .mvx-pw-hero-banner p {
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+
+/* Rock-solid PW-style 1/2/3-column tile grid (avoids Tailwind v4 arbitrary breakpoint order override) */
+.mvx-pw-tile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .mvx-pw-tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1180px) {
+  .mvx-pw-tile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Clean print layout for Final Report Card */
+@media print {
+  #main-nav,
+  aside[aria-label="Dashboard navigation rail"],
+  aside[aria-label="Mobile dashboard navigation"],
+  #mavionix-ai-assistant,
+  .mvx-no-print,
+  footer {
+    display: none !important;
+  }
+  body,
+  #main-content {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  #mvx-report-card {
+    color: #0f172a !important;
+  }
+}

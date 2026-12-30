@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f3ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#020308" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" href="/mavionix-logo.png" />
+    <link rel="apple-touch-icon" href="/mavionix-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Lora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="description" content="MaVionix India Private Limited specializes exclusively in AI Solutions and Website Development — building custom websites, web applications, AI chatbots, and workflow automation systems." />
+    <title>MaVionix India Private Limited — AI Solutions &amp; Website Development</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('mavionix-theme');
+          var isDark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      #mvx-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.15rem;
+        background: radial-gradient(circle at 30% 20%, #f3e8ff 0%, #f8f6ff 55%, #eef2ff 100%);
+        color: #1e1038;
+        font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
+      }
+      html.dark #mvx-preloader {
+        background: radial-gradient(circle at 30% 20%, #160a2e 0%, #050611 52%, #020308 100%);
+        color: #f8fafc;
+      }
+      #mvx-preloader.mvx-preloader-hide {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .mvx-preloader-orb {
+        position: relative;
+        width: 78px;
+        height: 78px;
+        display: grid;
+        place-items: center;
+      }
+      .mvx-preloader-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 9999px;
+        border: 2.5px solid rgba(124, 58, 237, 0.16);
+        border-top-color: #7c3aed;
+        border-right-color: #22d3ee;
+        animation: mvx-spin 0.95s linear infinite;
+      }
+      .mvx-preloader-ring-inner {
+        position: absolute;
+        inset: 8px;
+        border-radius: 9999px;
+        border: 2px solid transparent;
+        border-bottom-color: #c084fc;
+        animation: mvx-spin-rev 1.4s linear infinite;
+      }
+      .mvx-preloader-logo {
+        width: 38px;
+        height: 38px;
+        object-fit: contain;
+        border-radius: 10px;
+        animation: mvx-pulse-soft 1.6s ease-in-out infinite;
+      }
+      .mvx-preloader-brand {
+        font-size: 0.95rem;
+        font-weight: 900;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .mvx-preloader-bar {
+        width: 148px;
+        height: 3px;
+        border-radius: 9999px;
+        background: rgba(124, 58, 237, 0.16);
+        overflow: hidden;
+      }
+      .mvx-preloader-bar > span {
+        display: block;
+        height: 100%;
+        width: 55%;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #7c3aed, #c084fc, #22d3ee);
+        animation: mvx-indeterminate 1.15s ease-in-out infinite;
+      }
+      @keyframes mvx-spin { to { transform: rotate(360deg); } }
+      @keyframes mvx-spin-rev { to { transform: rotate(-360deg); } }
+      @keyframes mvx-pulse-soft {
+        0%, 100% { transform: scale(0.95); opacity: 0.88; }
+        50% { transform: scale(1.04); opacity: 1; }
+      }
+      @keyframes mvx-indeterminate {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(220%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mvx-preloader-ring, .mvx-preloader-ring-inner, .mvx-preloader-logo, .mvx-preloader-bar > span {
+          animation: none !important;
+        }
+        .mvx-preloader-bar > span { width: 100%; transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="mvx-preloader" role="status" aria-live="polite" aria-label="Loading MaVionix India Private Limited">
+      <div class="mvx-preloader-orb" aria-hidden="true">
+        <span class="mvx-preloader-ring"></span>
+        <span class="mvx-preloader-ring-inner"></span>
+        <img src="/mavionix-logo.png" alt="" class="mvx-preloader-logo" />
+      </div>
+      <div class="mvx-preloader-brand">MaVionix India Private Limited<span style="color:#7c3aed">.</span></div>
+      <div class="mvx-preloader-bar" aria-hidden="true"><span></span></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

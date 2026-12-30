@@ -1,0 +1,392 @@
+{
+  "emergency": {
+    "text": "I'm having trouble connecting right now. Please message us on WhatsApp (+91 70651-32579) or email contactmavionix@gmail.com and our team will reply within 24 hours.",
+    "sources": [
+      { "uri": "https://wa.me/917065132579", "title": "WhatsApp MaVionix" }
+    ],
+    "intent": "handoff"
+  },
+  "smalltalk": [
+    {
+      "id": "greetings",
+      "regex": "^(hello|hi|hey|greetings|morning|afternoon|evening|sup|hlo|helo|namaste|hey there)\\b",
+      "replies": [
+        "Hi! Welcome to **MaVionix India Private Limited**. I can help with **AI Solutions**, **Website Development**, **pricing**, **timelines**, **MaVionix Academy**, or contact details. What would you like to know?"
+      ]
+    },
+    {
+      "id": "gratitude",
+      "regex": "^(thanks|thank you|thnx|thx|ty|appreciate it|great|cool|nice|awesome|perfect|got it|okay|ok|alright)\\b",
+      "replies": [
+        "You're welcome! Let me know if you have any other questions about MaVionix."
+      ]
+    },
+    {
+      "id": "goodbye",
+      "regex": "^(bye|goodbye|see you|talk later|catch you later)\\b",
+      "replies": [
+        "Take care! Reach us anytime on WhatsApp (+91 70651-32579) or at contactmavionix@gmail.com."
+      ]
+    },
+    {
+      "id": "yes",
+      "regex": "^(yes|yeah|yep|sure|ya|please|go ahead)\\b",
+      "replies": [
+        "Sure! Share what you want to build (AI Solution or Website), your rough budget, and target timeline, and I can point you to the best option."
+      ]
+    },
+    {
+      "id": "no",
+      "regex": "^(no|nope|not really|not now)\\b",
+      "replies": [
+        "No problem at all. Feel free to ask whenever you're ready."
+      ]
+    },
+    {
+      "id": "identity",
+      "regex": "^(who are you|what is your name|your name|what are you)\\b",
+      "replies": [
+        "I'm **MaVi**, the assistant for **MaVionix India Private Limited**. I answer questions about our AI Solutions, Website Development, MaVionix Academy, pricing, and support."
+      ]
+    }
+  ],
+  "faqList": [
+    {
+      "q": "About MaVionix India Private Limited",
+      "a": "**MaVionix India Private Limited** is a technology company specializing exclusively in **AI Solutions** and **Website Development**, plus our 12-week **MaVionix Academy** engineering programme. We build custom AI chatbots, RAG knowledge assistants, workflow automations, and fast responsive websites for startups and growing businesses.",
+      "category": "about",
+      "keywords": ["about", "company", "overview", "mavionix", "about us", "what is mavionix", "what do you do", "company info"],
+      "sources": [{ "uri": "https://www.mavionix.in", "title": "www.mavionix.in" }]
+    },
+    {
+      "q": "Who is the Founder of MaVionix India Private Limited?",
+      "a": "**Maanya Tyagi** is the Founder of **MaVionix India Private Limited**. She leads the company's vision, research initiatives, and innovation strategy across artificial intelligence, software development, healthcare technology, robotics, and intelligent systems.",
+      "category": "team",
+      "keywords": ["founder", "maanya", "tyagi", "ceo", "owner", "who founded", "who started", "leadership", "director", "team"],
+      "sources": [{ "uri": "https://www.mavionix.in/#about", "title": "About & Founder" }]
+    },
+    {
+      "q": "Has MaVionix been featured in the news?",
+      "a": "Yes! MaVionix India Private Limited was featured by **A2Z Insider** for making AI and digital transformation more accessible to businesses. You can read it via the News section on our website.",
+      "category": "about",
+      "keywords": ["news", "press", "media", "article", "a2z insider", "featured", "coverage", "publication"],
+      "sources": [{ "uri": "https://a2zinsider.com/mavionix-aims-to-make-ai-and-digital-transformation-more-accessible-to-businesses/", "title": "A2Z Insider Feature" }]
+    },
+    {
+      "q": "What services does MaVionix offer?",
+      "a": "We specialize exclusively in two core services:\n• **AI Solutions**: Custom AI chatbots, RAG PDF assistants, WhatsApp Business API bots, n8n/Zapier/Make workflow automation, CRM integrations, voice/IVR AI, structured JSON extraction, and analytics dashboards.\n• **Website Development**: Fast landing pages, React/TypeScript web apps, Next.js sites, WordPress & Shopify stores, web UI/UX architecture, technical SEO, cloud hosting/SSL, and ongoing maintenance.\n\nWe also run **MaVionix Academy** for practical AI engineering education.",
+      "category": "services",
+      "keywords": ["services", "what services", "offer", "provide", "capabilities", "solutions", "expertise"],
+      "sources": [{ "uri": "https://www.mavionix.in/#services", "title": "Services" }]
+    },
+    {
+      "q": "What AI Solutions do you build?",
+      "a": "Our **AI Solutions** include:\n• Custom AI chatbots trained on your docs/FAQs (RAG + vector databases)\n• WhatsApp Business API AI bots for 24/7 lead capture & support\n• n8n, Zapier & Make workflow automation connected to CRMs (HubSpot, Frappe CRM, Google Sheets)\n• Structured JSON extraction, function calling & tool automation\n• Voice/IVR assistants, support ticket bots & AI analytics dashboards\n• OpenAI, Gemini & Groq API integration with guardrails and cost controls.",
+      "category": "services",
+      "keywords": ["ai solutions", "artificial intelligence", "ai service", "ai development", "copilot", "ai agent", "generative ai", "genai", "llm"],
+      "sources": [{ "uri": "https://www.mavionix.in/#services", "title": "AI Solutions" }]
+    },
+    {
+      "q": "Can you build a custom AI chatbot or RAG assistant?",
+      "a": "Yes! We build **custom AI chatbots** and **RAG (Retrieval-Augmented Generation)** assistants trained on your PDFs, manuals, and databases — complete with source citations, hallucination guardrails, strict tenant isolation, API key protection on the backend, and optional CRM lead capture.",
+      "category": "services",
+      "keywords": ["chatbot", "ai chatbot", "custom bot", "rag", "pdf assistant", "knowledge base", "vector database", "embeddings", "train on my data", "document ai"],
+      "sources": [{ "uri": "https://wa.me/917065132579", "title": "Discuss Chatbot Scope" }]
+    },
+    {
+      "q": "How do you prevent AI hallucinations?",
+      "a": "We reduce hallucinations through **RAG grounding** (citing exact passages from your documents), **low-temperature deterministic settings** for structured tasks, **Pydantic/JSON schema validation**, explicit abstention rules when context is missing, and offline golden evaluation tests before launch.",
+      "category": "technical",
+      "keywords": ["hallucination", "hallucinations", "accuracy", "wrong answers", "grounding", "eval", "evaluation", "guardrails"],
+      "sources": []
+    },
+    {
+      "q": "Can you build a WhatsApp AI bot with CRM sync?",
+      "a": "Yes! We build **WhatsApp Business API bots** that qualify leads 24/7, answer FAQs, book consultations, and sync every lead automatically into your CRM (Frappe CRM, HubSpot, Salesforce, or Google Sheets) using webhooks and n8n/Node.js backends.",
+      "category": "services",
+      "keywords": ["whatsapp bot", "whatsapp ai", "meta api", "whatsapp automation", "crm sync", "lead capture", "frappe crm", "hubspot"],
+      "sources": [{ "uri": "https://wa.me/917065132579", "title": "WhatsApp Demo" }]
+    },
+    {
+      "q": "What Workflow Automation tools do you use?",
+      "a": "We automate repetitive business processes using **n8n**, **Make**, **Zapier**, and custom **Node.js/Python** webhooks — connecting forms, email, WhatsApp, CRMs, databases, invoicing, and Slack/internal notifications with error handling and retry logic.",
+      "category": "services",
+      "keywords": ["automation", "workflow", "n8n", "zapier", "make", "pipeline", "automate", "manual work", "crm automation"],
+      "sources": []
+    },
+    {
+      "q": "What Voice AI and Support Desk bots do you offer?",
+      "a": "We build **support ticket triage bots** (integrating with Freshdesk/Zendesk/email) and **Voice/IVR AI workflows** using Twilio Voice and speech-to-text/text-to-speech APIs for appointment scheduling, routing, and basic FAQ handling.",
+      "category": "services",
+      "keywords": ["voice", "voicebot", "ivr", "twilio", "speech", "call bot", "freshdesk", "zendesk", "ticket", "support bot"],
+      "sources": []
+    },
+    {
+      "q": "What Website Development services do you offer?",
+      "a": "Our **Website Development** services cover:\n• High-converting landing pages & business websites\n• Full-stack React 19, TypeScript, Vite & Next.js web applications\n• WordPress & Shopify / WooCommerce e-commerce stores\n• Mobile-first responsive UI/UX & Figma wireframes\n• Technical SEO, Core Web Vitals optimization & schema markup\n• Cloud deployment (AWS, GCP, Vercel, Docker), SSL/DNS & maintenance.",
+      "category": "services",
+      "keywords": ["website", "web development", "web app", "web design", "build website", "react", "nextjs", "next.js", "wordpress", "shopify", "landing page"],
+      "sources": [{ "uri": "https://www.mavionix.in/#services", "title": "Website Development" }]
+    },
+    {
+      "q": "Do you build E-commerce websites?",
+      "a": "Yes! We build **Shopify**, **WooCommerce**, and custom **React/Node.js e-commerce** stores with Razorpay/Stripe checkout, mobile-first product pages, inventory management, order notifications, and optional AI product search/chatbots.",
+      "category": "services",
+      "keywords": ["ecommerce", "e-commerce", "online store", "shop", "cart", "checkout", "woocommerce", "store", "selling online"],
+      "sources": []
+    },
+    {
+      "q": "Do you build Mobile Apps?",
+      "a": "We focus exclusively on **AI Solutions** and **Website Development**. While we do not build standalone native iOS/Android apps, we build **mobile-first responsive websites and Progressive Web Apps (PWAs)** that work smoothly on phones and tablets.",
+      "category": "services",
+      "keywords": ["mobile app", "ios", "android", "flutter", "react native", "app development", "native app", "pwa"],
+      "sources": []
+    },
+    {
+      "q": "Do you offer Digital Marketing, Paid Ads, or Social Media Management?",
+      "a": "No — MaVionix India Private Limited focuses exclusively on **AI Solutions** and **Website Development**. We do not run paid ad or social media retainers, though we include **technical website SEO, Core Web Vitals, and AI content workflows** within our web and AI builds.",
+      "category": "services",
+      "keywords": ["digital marketing", "marketing", "ads", "paid ads", "social media", "instagram", "seo", "google ads", "meta ads"],
+      "sources": []
+    },
+    {
+      "q": "Do you offer standalone Logo or Graphic Design?",
+      "a": "We do not sell standalone logo or print graphic packages. Inside **Website Development**, we provide **Figma UI/UX wireframes, responsive design systems, and CSS tokens** tailored for conversion and usability.",
+      "category": "services",
+      "keywords": ["logo", "graphic design", "print", "brochure", "poster", "branding", "ui/ux", "figma", "wireframe"],
+      "sources": []
+    },
+    {
+      "q": "Can you redesign or speed up my existing website?",
+      "a": "Yes! We audit and redesign slow or outdated websites to improve **mobile responsiveness, visual polish, accessibility, Core Web Vitals, and SEO**, or migrate legacy pages to React/Vite/Next.js with minimal downtime.",
+      "category": "services",
+      "keywords": ["redesign", "existing website", "slow", "speed", "performance", "core web vitals", "lighthouse", "migrate", "fix website", "bugs"],
+      "sources": []
+    },
+    {
+      "q": "What is your tech stack?",
+      "a": "Our production stack includes:\n• **Frontend**: React 19, TypeScript, Vite, Next.js, Tailwind CSS\n• **Backend**: Node.js / Express, Python / FastAPI, Pydantic v2, REST & SSE streaming\n• **Databases**: SQLite, PostgreSQL, Firebase/Firestore, vector stores (FAISS, Chroma, pgvector)\n• **AI & Automation**: OpenAI, Gemini, Groq, RAG pipelines, n8n, Zapier, Make\n• **Infrastructure**: Docker, AWS, GCP, Vercel, GitHub CI/CD, Razorpay, Resend, Cloudflare Turnstile.",
+      "category": "techstack",
+      "keywords": ["tech stack", "technology", "technologies", "stack", "frameworks", "languages", "python", "fastapi", "typescript", "node", "express", "database", "docker", "postgres", "sqlite"],
+      "sources": []
+    },
+    {
+      "q": "Do you handle Cloud Hosting, Domain, and SSL?",
+      "a": "Yes! We handle deployment across **AWS, Google Cloud (GCP), Vercel, and Docker**, including domain/DNS setup, HTTPS/SSL certificates, environment secret configuration, CI/CD pipelines, and automated backups.",
+      "category": "services",
+      "keywords": ["cloud", "hosting", "deploy", "deployment", "domain", "dns", "ssl", "https", "aws", "gcp", "vercel", "server"],
+      "sources": []
+    },
+    {
+      "q": "Do I get full source code ownership and GitHub handover?",
+      "a": "Yes! Upon project completion and final payment, you receive **100% ownership** of the clean, modular source code delivered directly into your private GitHub repository, along with setup documentation.",
+      "category": "process",
+      "keywords": ["ownership", "source code", "github", "ip", "intellectual property", "handover", "code ownership", "own the code"],
+      "sources": []
+    },
+    {
+      "q": "What are your pricing packages?",
+      "a": "Fixed-scope, transparent starting pricing:\n• **Landing Pages & Basic Websites**: From **₹4,999** (~$60) · 3–7 business days\n• **Full-Stack Web Apps (React + Node/FastAPI)**: From **₹14,999** (~$180) · 2–4 weeks\n• **AI Solutions (Chatbots, WhatsApp Bots, n8n Automation, RAG)**: **₹7,999 – ₹24,999+** (~$95–$300+) · 2–6 weeks\n• **Maintenance & Support Retainers**: **₹1,999 – ₹4,999/month**\n• **MaVionix Academy (12-Week AI Course)**: **₹9,999** (MRP ₹14,999 · 33% launch offer)\n\nFinal quotes depend on scope, integrations, and timeline.",
+      "category": "pricing",
+      "keywords": ["pricing", "price", "cost", "how much", "charge", "budget", "package", "packages", "fee", "fees", "inr", "usd", "rate", "rates", "quote", "estimate", "cheap", "affordable"],
+      "sources": [{ "uri": "https://www.mavionix.in/#contact", "title": "Request Quote" }]
+    },
+    {
+      "q": "How does payment and invoicing work for client projects?",
+      "a": "We support **milestone-based billing** (typically deposit → staging review → final handover) with **bank-grade transparent MSME invoicing** via UPI, bank transfer, cards, or Razorpay. Our site also supports multi-currency viewing (INR, USD, etc.).",
+      "category": "pricing",
+      "keywords": ["payment", "pay", "invoice", "invoicing", "gst", "billing", "milestone", "razorpay", "upi", "card", "currency", "advance", "refund"],
+      "sources": []
+    },
+    {
+      "q": "What are your typical project timelines?",
+      "a": "Typical delivery windows:\n• **Landing page / basic business site**: 3–7 business days\n• **WhatsApp AI bot / simple automation**: 1–3 weeks\n• **Full-stack web app / custom RAG chatbot**: 2–5 weeks\n• **Large multi-integration AI platform**: 6–12+ weeks\n\nWe send a concrete technical scope within **24 hours** of your inquiry.",
+      "category": "timeline",
+      "keywords": ["timeline", "duration", "how long", "days", "weeks", "deadline", "delivery", "turnaround", "fast", "urgent", "launch"],
+      "sources": []
+    },
+    {
+      "q": "How do I start a project with MaVionix?",
+      "a": "Starting is simple:\n1. Submit the **Quick Query** form on the homepage or the full **Contact** form (`www.mavionix.in/#contact`), or message us on **WhatsApp (+91 70651-32579)**.\n2. Receive a concrete technical scope & fixed-quote proposal within **24 hours**.\n3. Schedule a **30-minute discovery call**, sign NDA if needed, and kick off development.",
+      "category": "process",
+      "keywords": ["start", "get started", "how to start", "onboarding", "inquiry", "book", "strategy call", "discovery call", "consultation", "hire"],
+      "sources": [{ "uri": "https://www.mavionix.in/#contact", "title": "Contact Page" }]
+    },
+    {
+      "q": "Do you provide post-launch support and maintenance?",
+      "a": "Yes! Every project includes a **30-day complimentary post-launch support warranty** covering bug fixes and handover guidance. Optional ongoing care retainers (**₹1,999 – ₹4,999/month**) cover updates, monitoring, backups, and minor enhancements.",
+      "category": "support",
+      "keywords": ["support", "maintenance", "after launch", "warranty", "bug fix", "retainer", "care", "updates", "help after"],
+      "sources": []
+    },
+    {
+      "q": "What is MaVionix Academy?",
+      "a": "**MaVionix Academy** is our learning platform hosting the **12-week Advanced AI-Powered Application Development** programme. It is a **self-reading, project-based** track (no video lectures) covering Python, FastAPI, React, Prompt Engineering, Tool Calling, Hybrid RAG, Security, Docker, and Production Deployment. Access it via **Get Started → MaVionix Academy → Login / Sign Up**.",
+      "category": "academy",
+      "keywords": ["academy", "mavionix academy", "course", "courses", "lms", "learn", "training", "program", "programme", "ai course", "bootcamp"],
+      "sources": [{ "uri": "https://www.mavionix.in/#courses", "title": "Course Catalogue" }]
+    },
+    {
+      "q": "What is the price of the MaVionix Academy course?",
+      "a": "The 12-week **AI-Powered Application Development** course has an MRP of **₹14,999**, currently offered at **₹9,999** (**33% launch discount — save ₹5,000**) via Razorpay checkout (UPI, Cards, Net Banking, Wallets).",
+      "category": "academy",
+      "keywords": ["course price", "course fee", "academy price", "9999", "14999", "discount", "enroll price", "tuition", "cost of course"],
+      "sources": [{ "uri": "https://www.mavionix.in/#courses", "title": "Enroll in Academy" }]
+    },
+    {
+      "q": "Does MaVionix Academy have video lectures?",
+      "a": "No — MaVionix Academy is strictly an **advanced, self-reading, project-based programme** with **zero video lectures**. Learners read structured technical modules (including inline PDF study guides), build code, complete **6 major projects**, pass **12 weekly quizzes**, and clear **3 formal proctored examinations**.",
+      "category": "academy",
+      "keywords": ["video", "videos", "lectures", "recorded", "live class", "self-reading", "reading", "format", "study material", "pdf"],
+      "sources": []
+    },
+    {
+      "q": "What is the 12-week syllabus of MaVionix Academy?",
+      "a": "The 12-week lifecycle covers:\n• **W1–W2**: AI App Architecture, Python Engineering & Data Handling (Project 1)\n• **W3–W4**: LLM APIs, Async FastAPI Backends & Auth (Project 2 + **Mid-Term I**)\n• **W5–W6**: Full-Stack React & Streaming AI UIs (Project 3)\n• **W7–W8**: Prompt Engineering, Structured Outputs & Tool Workflows (Project 4 + **Mid-Term II**)\n• **W9–W10**: Embeddings, Vector DBs, Hybrid RAG & Eval (Project 5)\n• **W11–W12**: AI Security, Testing, Docker, Deployment & Production (Project 6 + **Final Exam**).",
+      "category": "academy",
+      "keywords": ["syllabus", "curriculum", "weeks", "modules", "topics", "12 week", "what will i learn", "lesson", "lessons"],
+      "sources": [{ "uri": "https://www.mavionix.in/#courses", "title": "View Syllabus" }]
+    },
+    {
+      "q": "What are the 6 major projects in MaVionix Academy?",
+      "a": "The course contains **exactly 6 major graded projects** (50% weight total):\n• **P1 (W1–2)**: AI Application Architecture & Engineering\n• **P2 (W3–4)**: LLM API & Backend Engineering\n• **P3 (W5–6)**: Full-Stack AI Application\n• **P4 (W7–8)**: Intelligent AI Workflows & Tool Integration\n• **P5 (W9–10)**: Advanced RAG & Knowledge Intelligence\n• **P6 (W11–12)**: Production-Grade AI Application (Final Capstone).",
+      "category": "academy",
+      "keywords": ["projects", "6 projects", "capstone", "major projects", "p1", "p2", "p3", "p4", "p5", "p6", "assignment", "assignments"],
+      "sources": []
+    },
+    {
+      "q": "How do Weekly Quizzes and Major Exams work in MaVionix Academy?",
+      "a": "There are two separate assessment types:\n• **12 Weekly Quizzes (30% weight)**: Exactly **20 MCQs + 5 Numerical questions (25 Qs total)** per week (**300 questions** total), randomized order, configurable duration (default **60 min**), auto-graded with explanations & numerical tolerances.\n• **3 Formal Major Examinations (20% weight, 180 min each)**: **Mid-Term I** (after W4), **Mid-Term II** (after W8), and **Final Examination** (after W12) with webcam preflight, consent, fullscreen monitoring, Safe Exam Browser (.seb) support, and server-side timer.",
+      "category": "academy",
+      "keywords": ["quiz", "quizzes", "exam", "exams", "examination", "midterm", "mid-term", "final exam", "mcq", "numerical", "proctoring", "seb", "safe exam browser", "camera", "180"],
+      "sources": []
+    },
+    {
+      "q": "What are the weekly delivery and submission deadlines?",
+      "a": "Cohort start begins on the **upcoming Monday 12:00 AM IST** after enrollment. Weekly items are delivered on **Monday** and due by **Sunday 11:59 PM IST**. After the Sunday midnight deadline, late submissions are **locked** and unsubmitted items are automatically **marked 0**.",
+      "category": "academy",
+      "keywords": ["deadline", "due date", "monday", "sunday", "late submission", "0 marked", "schedule", "cohort", "submission"],
+      "sources": []
+    },
+    {
+      "q": "How do MaVionix Academy certificates and verification work?",
+      "a": "Graduates earn a **verified digital certificate** (downloadable PDF with QR code and unique ID) after completing required reading modules, all **6 major projects**, **12 weekly quizzes**, all **3 major exams**, and achieving **≥ 70%** overall weighted grade. Anyone can verify authenticity at **www.mavionix.in/#verify-certificate**.",
+      "category": "academy",
+      "keywords": ["certificate", "certificates", "certification", "verify certificate", "qr code", "eligible", "passing score", "grade", "70%"],
+      "sources": [{ "uri": "https://www.mavionix.in/#verify-certificate", "title": "Verify Certificate" }]
+    },
+    {
+      "q": "How do I log in or sign up for MaVionix Academy?",
+      "a": "Click **Get Started** in the top navigation bar, select **MaVionix Academy**, and choose **Sign In** or **Create Account**. You can sign in using **Email & Password**, **Email OTP verification**, or **Google Sign-In** (when configured). Note that signed-in users go straight to their Dashboard.",
+      "category": "academy",
+      "keywords": ["login", "log in", "sign in", "signup", "sign up", "register", "account", "otp", "google login", "password", "forgot password"],
+      "sources": [{ "uri": "https://www.mavionix.in/#get-started", "title": "Get Started" }]
+    },
+    {
+      "q": "What file formats can students upload in assignments/projects?",
+      "a": "The LMS uses **Uppy** drag-and-drop upload accepting **1 file up to 2 MB** in `.pdf`, `.docx`, `.zip`, `.py`, `.ts`, `.tsx`, `.js`, `.jsx`, `.json`, `.md`, `.txt`, `.png`, `.jpg`, `.jpeg`, or `.webp` formats, alongside GitHub repository, live deployment, and demo links.",
+      "category": "academy",
+      "keywords": ["upload", "uppy", "file format", "pdf upload", "zip", "max size", "2 mb", "submit project"],
+      "sources": []
+    },
+    {
+      "q": "Is exam camera monitoring recorded silently or using facial recognition?",
+      "a": "No. Camera checks require explicit **student permission & consent** before an examination starts. **No silent video recording** and **no facial recognition / biometric profiling** are performed. Ordinary browser fullscreen does not lock the entire OS; compatible desktops can use **Safe Exam Browser (.seb)**. Contact **contactmavionix@gmail.com** for approved accommodations.",
+      "category": "academy",
+      "keywords": ["privacy", "webcam", "recording", "facial recognition", "biometric", "proctoring privacy", "accommodation", "consent"],
+      "sources": []
+    },
+    {
+      "q": "Are you Government MSME registered and trustworthy?",
+      "a": "Yes! **MaVionix India Private Limited** is an officially registered **MSME** under the Government of India (**Udyam Registration: UDYAM-DL-08-0097721**), registered with **National Career Services (NCS)**, and has **DPIIT Startup India** recognition applied. We operate with strict **NDAs**, transparent invoicing, and full source-code ownership.",
+      "category": "credentials",
+      "keywords": ["msme", "udyam", "registered", "government", "govt", "trust", "trusted", "legit", "legal", "startup india", "dpiit", "ncs", "registration", "certification", "nda"],
+      "sources": [{ "uri": "https://udyamregistration.gov.in", "title": "Udyam Portal" }]
+    },
+    {
+      "q": "What are your office locations and service regions?",
+      "a": "We operate across Delhi NCR and serve clients worldwide remotely:\n• **HQ**: A-1/86, Sector-17, **Rohini, Delhi - 110085**\n• **Office**: **Modinagar, Ghaziabad, Uttar Pradesh - 201204**\n\nWe work with startups and businesses across India and globally via Zoom, Google Meet, and WhatsApp.",
+      "category": "contact",
+      "keywords": ["office", "location", "locations", "address", "headquarter", "hq", "delhi", "rohini", "ghaziabad", "modinagar", "ncr", "india", "remote", "global", "where"],
+      "sources": []
+    },
+    {
+      "q": "What are your business hours and response time?",
+      "a": "Our desk operates **Monday – Saturday, 10:00 AM to 7:00 PM IST**. You can submit a Quick Query, Contact Form, or WhatsApp message anytime — we respond within **24 hours**.",
+      "category": "contact",
+      "keywords": ["hours", "business hours", "timing", "timings", "open", "response time", "24h", "24 hours", "available", "when"],
+      "sources": []
+    },
+    {
+      "q": "How can I contact MaVionix India Private Limited?",
+      "a": "Reach us directly through:\n• **Email**: **contactmavionix@gmail.com**\n• **Phone / WhatsApp**: **+91 70651-32579**\n• **Website**: **www.mavionix.in**\n• **Forms**: Quick Query on the Home page or full brief at **www.mavionix.in/#contact**",
+      "category": "contact",
+      "keywords": ["contact", "email", "mail", "phone", "number", "call", "whatsapp", "reach", "talk", "connect", "helpdesk"],
+      "sources": [{ "uri": "https://wa.me/917065132579", "title": "WhatsApp +91 70651-32579" }]
+    },
+    {
+      "q": "What industries do you serve?",
+      "a": "We build AI Solutions and Websites for **E-commerce, Healthcare, EdTech, Real Estate, B2B Services, Travel & Hospitality, Finance & Retail, Manufacturing & Industrial, Logistics & Supply Chain, Startup/SaaS, and Energy & Utilities**.",
+      "category": "portfolio",
+      "keywords": ["industries", "industry", "sector", "sectors", "healthcare", "edtech", "real estate", "finance", "logistics", "saas", "hospitality", "manufacturing"],
+      "sources": [{ "uri": "https://www.mavionix.in/#industries", "title": "Industries" }]
+    },
+    {
+      "q": "Can I see your portfolio and past work?",
+      "a": "Yes! Visit **www.mavionix.in/#portfolio** to explore delivered AI and Web projects across Healthcare, E-commerce, SaaS, EdTech, and Operations — or email **contactmavionix@gmail.com** for a case study tailored to your industry.",
+      "category": "portfolio",
+      "keywords": ["portfolio", "work", "past work", "projects", "case study", "case studies", "examples", "demo", "clients", "showcase"],
+      "sources": [{ "uri": "https://www.mavionix.in/#portfolio", "title": "Portfolio" }]
+    },
+    {
+      "q": "Are you hiring or offering internships?",
+      "a": "Yes! We welcome applications for **Website Development**, **UI/UX**, and **AI Solutions** roles and hands-on internships. Apply on **www.mavionix.in/#careers** or email your resume to **careersmavionix@gmail.com**.",
+      "category": "careers",
+      "keywords": ["careers", "career", "jobs", "job", "hiring", "hire me", "apply", "internship", "intern", "trainee", "resume", "cv", "vacancy"],
+      "sources": [{ "uri": "https://www.mavionix.in/#careers", "title": "Careers" }]
+    },
+    {
+      "q": "How do you protect security, privacy, and API keys?",
+      "a": "We apply defense-in-depth engineering: **server-side API key isolation** (never in frontend bundles), **parameterized SQL**, **HttpOnly session cookies**, **role-based access control (RBAC)**, **Bot Guard** (honeypot, timing, rate limiting & Turnstile), **HMAC webhook verification**, and strict **NDAs** for client engagements.",
+      "category": "security",
+      "keywords": ["security", "secure", "privacy", "data", "safe", "api key", "encryption", "cookies", "gdpr", "bot guard", "captcha", "confidential"],
+      "sources": []
+    },
+    {
+      "q": "Do you sign NDAs for confidential projects?",
+      "a": "Yes! We gladly sign mutual **Non-Disclosure Agreements (NDAs)** before reviewing proprietary data, internal workflows, or product specs.",
+      "category": "credentials",
+      "keywords": ["nda", "confidentiality", "non-disclosure", "agreement", "contract", "secret"],
+      "sources": []
+    },
+    {
+      "q": "Do you build MVPs for early-stage startups?",
+      "a": "Yes! We help founders go from concept to launch with **rapid, modular MVPs** — covering clickable wireframes, responsive web frontend, secure APIs, database setup, and AI integrations in focused weekly sprints.",
+      "category": "services",
+      "keywords": ["mvp", "startup", "minimum viable product", "prototype", "early stage", "founder", "launch fast"],
+      "sources": []
+    },
+    {
+      "q": "What are MaVionix's future goals and roadmap (2026–2030)?",
+      "a": "Our strategic roadmap spans **2026** (Global Client Expansion), **2027** (Proprietary AI SaaS Assets), **2028** (Applied AI Innovations Hub between Rohini & Modinagar), **2029** (Domain-Specific AI Classrooms for EdTech & Healthcare), and **2030** (Global Automation Excellence).",
+      "category": "about",
+      "keywords": ["roadmap", "future", "vision", "mission", "2026", "2027", "2028", "2029", "2030", "goals", "plan"],
+      "sources": []
+    },
+    {
+      "q": "Where can I read MaVionix's Blog, White Paper, and FAQ?",
+      "a": "Check the **Resources** menu in the top navigation bar for our **Blog** (`/#blog`), **FAQ** (`/#faq`), and **White Paper** (`/#whitepaper`), plus legal pages (**Privacy Principles**, **Terms**, **Cookie Policy**, and **Disclaimer**) in the footer.",
+      "category": "about",
+      "keywords": ["blog", "white paper", "whitepaper", "faq", "resources", "terms", "policy", "cookie", "disclaimer"],
+      "sources": []
+    },
+    {
+      "q": "What is CRM integration on the MaVionix website?",
+      "a": "Every **Quick Query**, **Contact Form**, and **MaVionix Academy** signup/login is captured automatically in our SQLite CRM pipeline (mirroring **Frappe CRM**'s Lead schema) with optional live REST API sync to a deployed Frappe CRM server.",
+      "category": "technical",
+      "keywords": ["crm", "frappe", "lead", "leads", "hubspot", "salesforce", "sync"],
+      "sources": []
+    }
+  ],
+  "services": []
+}
